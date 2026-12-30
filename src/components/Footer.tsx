@@ -73,7 +73,7 @@ const Footer = () => {
           >
             Piano by Heart
           </a>
-          {" "}— live improvised piano evenings to rest and reset.
+          {" "}for live improvised piano evenings to rest and reset.
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/50">

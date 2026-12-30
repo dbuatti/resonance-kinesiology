@@ -31,7 +31,7 @@ const Schedule = () => {
     switch(appointmentType) {
       case 'free-access':
         return {
-          title: "Community — Fully Subsidised Access",
+          title: "Community: Fully Subsidised Access",
           description: "1 hour. Integrity & Access Initiative. A fully subsidised session for those who would otherwise not be able to access this clinical work."
         };
       default:

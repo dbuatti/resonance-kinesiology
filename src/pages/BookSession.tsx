@@ -28,7 +28,7 @@ const BookSession = () => {
   const faqs = [
     {
       q: "What is the difference between Kinesiology and FNH?",
-      a: "Both Kinesiology and FNH use muscle monitoring as a feedback tool, but they apply it within different frameworks. Kinesiology uses it to identify subconscious stress and emotional blocks, often working with meridians and acupressure. FNH (Functional Neuro Health) uses the same biofeedback principle but interprets responses through a functional neurology lens — specifically assessing neurological pathways, cranial nerves, and primitive reflexes to address physical performance and chronic pain."
+      a: "Both Kinesiology and FNH use muscle monitoring as a feedback tool, but they apply it within different frameworks. Kinesiology uses it to identify subconscious stress and emotional blocks, often working with meridians and acupressure. FNH (Functional Neuro Health) uses the same biofeedback principle but interprets responses through a functional neurology lens, specifically assessing neurological pathways, cranial nerves, and primitive reflexes to address physical performance and chronic pain."
     },
     {
       q: "How many sessions will I need?",
@@ -36,7 +36,7 @@ const BookSession = () => {
     },
     {
       q: "Do I need to prepare anything?",
-      a: "Just yourself! Wear comfortable clothing and ensure you're hydrated. You don't need to have a clear 'problem' to solve—I can work with whatever is present in your system."
+      a: "Just yourself! Wear comfortable clothing and ensure you're hydrated. You don't need to have a clear 'problem' to solve. I can work with whatever is present in your system."
     },
     {
       q: "Is this work suitable for children?",
@@ -105,7 +105,7 @@ const BookSession = () => {
                     </div>
                     <div className="p-10 md:p-14 flex flex-col justify-center">
                       <p className="text-xl text-slate-700 mb-8 leading-relaxed font-light">
-                        I am studying the Functional Neuro Health model pioneered by Nick Moss — these Practitioner-in-Training sessions focus specifically on neurological assessments, cranial nerves, and primitive reflex integration.
+                        I am studying the Functional Neuro Health model pioneered by Nick Moss. These Practitioner-in-Training sessions focus specifically on neurological assessments, cranial nerves, and primitive reflex integration.
                       </p>
                       <div className="bg-dyad-sky/10 p-6 rounded-2xl border border-dyad-soft/20">
                         <p className="text-sm text-slate-500 italic">
@@ -122,7 +122,7 @@ const BookSession = () => {
                 <div className="bg-dyad-sky/20 rounded-[3rem] border border-dyad-soft/30 overflow-hidden group transition-all duration-500">
                   <div className="grid md:grid-cols-[1fr_1.5fr] items-stretch">
                     <div className="p-10 md:p-14 flex flex-col justify-center border-r border-dyad-soft/20">
-                      <h2 className="text-3xl md:text-4xl font-serif mb-4 text-dyad-dark">Community — Free Access</h2>
+                      <h2 className="text-3xl md:text-4xl font-serif mb-4 text-dyad-dark">Community: Free Access</h2>
                       <div className="flex items-baseline gap-2 mb-8">
                         <span className="text-4xl font-bold text-dyad-accent">Free</span>
                         <span className="text-dyad-dark/40 font-light">/ 60 min</span>

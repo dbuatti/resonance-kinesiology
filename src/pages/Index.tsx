@@ -60,11 +60,11 @@ const Index = () => {
         description: "60-minute session focusing on neurological pathways, cranial nerves, and primitive reflex integration.",
         serviceType: "Functional Neuro Health",
         areaServed: "Toorak, Melbourne, Victoria",
-        price: "70",
+        price: "95",
         currency: "AUD"
       },
       {
-        name: "Community — Free Access Session",
+        name: "Community: Free Access Session",
         description: "Fully subsidised 60-minute neuro-somatic session for those who would otherwise not be able to access this clinical work.",
         serviceType: "Community Health",
         areaServed: "Toorak, Melbourne, Victoria",
@@ -82,11 +82,11 @@ const Index = () => {
       description: "60-minute session focusing on neurological pathways, cranial nerves, and primitive reflex integration.",
       serviceType: "Functional Neuro Health",
       areaServed: "Toorak, Melbourne, Victoria",
-      price: "70",
+      price: "95",
       currency: "AUD"
     },
     {
-      name: "Community — Free Access Session",
+      name: "Community: Free Access Session",
       description: "Fully subsidised 60-minute neuro-somatic session for those who would otherwise not be able to access this clinical work.",
       serviceType: "Community Health",
       areaServed: "Toorak, Melbourne, Victoria",
@@ -349,7 +349,7 @@ const Index = () => {
               <Eyebrow>Questions</Eyebrow>
               <h2 className="font-serif text-[34px] font-light leading-[1.12] tracking-[-0.02em] text-brand sm:text-[40px]">Before you book</h2>
               <p className="mt-4 text-[15px] text-muted-foreground">
-                Anything else —{" "}
+                Anything else? Email{" "}
                 <a href="mailto:daniele.kinesiology@gmail.com" className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground">
                   daniele.kinesiology@gmail.com
                 </a>
@@ -360,9 +360,9 @@ const Index = () => {
             </div>
             <Accordion type="single" collapsible className="rounded-2xl border border-border bg-card px-5 shadow-xs">
               {[
-                { q: "What is the difference between Kinesiology and FNH?", a: "Both Kinesiology and FNH use muscle monitoring as a feedback tool, but they apply it within different frameworks. Kinesiology uses it to identify subconscious stress and emotional blocks, often working with meridians and acupressure. FNH (Functional Neuro Health) uses the same biofeedback principle but interprets responses through a functional neurology lens — specifically assessing neurological pathways, cranial nerves, and primitive reflexes to address physical performance and chronic pain." },
+                { q: "What is the difference between Kinesiology and FNH?", a: "Both Kinesiology and FNH use muscle monitoring as a feedback tool, but they apply it within different frameworks. Kinesiology uses it to identify subconscious stress and emotional blocks, often working with meridians and acupressure. FNH (Functional Neuro Health) uses the same biofeedback principle but interprets responses through a functional neurology lens, specifically assessing neurological pathways, cranial nerves, and primitive reflexes to address physical performance and chronic pain." },
                 { q: "How many sessions will I need?", a: "While many people feel a shift after one session, deep neurological repatterning usually happens over 3-5 sessions. I will discuss a plan that suits your specific goals during our first meeting." },
-                { q: "Do I need to prepare anything?", a: "Just yourself! Wear comfortable clothing and ensure you're hydrated. You don't need to have a clear 'problem' to solve—I can work with whatever is present in your system." },
+                { q: "Do I need to prepare anything?", a: "Just yourself! Wear comfortable clothing and ensure you're hydrated. You don't need to have a clear 'problem' to solve. I can work with whatever is present in your system." },
                 { q: "Is this work suitable for children?", a: "Yes, neuro-somatic work is excellent for children, particularly for primitive reflex integration and emotional regulation. Please contact me directly to discuss sessions for minors." },
                 { q: "Do I need to know what's wrong?", a: "No. Most people can't name it, and naming it is part of the work." },
                 { q: "Will I have to talk about my family?", a: "Sometimes it comes up. You set the pace, and you can stop anything." },

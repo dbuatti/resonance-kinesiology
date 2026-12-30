@@ -124,7 +124,7 @@ export const guideContent: GuideContent = {
     brandName: "Resonance Kinesiology",
     headline: "Some things don't respond to trying harder.",
     subline:
-      "FNH kinesiology with Daniele Buatti in Toorak. Hands-on work for your nervous system — jaw tension, headaches, breath, stress patterns.",
+      "FNH kinesiology with Daniele Buatti in Toorak. Hands-on work for your nervous system: jaw tension, headaches, breath, stress patterns.",
     line: "What happens in a session, what you leave with, and how long it takes.",
     scrollCue: "Scroll",
   },
@@ -132,15 +132,15 @@ export const guideContent: GuideContent = {
   images: {
     studio: {
       src: "/brand/studio-3x2-crop.webp",
-      alt: "The Toorak studio — natural light, a table, and a calm workspace.",
+      alt: "The Toorak studio with natural light, a table, and a calm workspace.",
       aspect: "3/2",
-      label: "Studio — 3:2",
+      label: "Studio (3:2)",
     },
     portrait: {
       src: PROFILE_IMAGE_URL,
       alt: "Portrait of Daniele Buatti.",
       aspect: "4/5",
-      label: "Portrait — 4:5",
+      label: "Portrait (4:5)",
     },
   },
 
