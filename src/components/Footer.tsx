@@ -33,18 +33,18 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-6">
-            <h4 className="text-lg font-bold uppercase tracking-widest text-dyad-soft">Navigation</h4>
+            <h2 className="text-lg font-bold uppercase tracking-widest text-dyad-soft">Navigation</h2>
             <ul className="space-y-4">
               <li><Link to="/" className="text-white/80 hover:text-white transition-colors">Home</Link></li>
               <li><Link to="/book-session" className="text-white/80 hover:text-white transition-colors">Session Options</Link></li>
               <li><a href="https://www.danielebuatti.com/" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">My Music Work</a></li>
-              <li><a href="https://resonance-with-daniele.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">RESONANCE CHOIR</a></li>
+              <li><a href="https://resonance.danielebuatti.com" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-white transition-colors">Resonance Choir</a></li>
             </ul>
           </div>
 
           {/* Contact Column */}
           <div className="space-y-6">
-            <h4 className="text-lg font-bold uppercase tracking-widest text-dyad-soft">Get in Touch</h4>
+            <h2 className="text-lg font-bold uppercase tracking-widest text-dyad-soft">Get in Touch</h2>
             <div className="space-y-4">
               <a href="mailto:daniele.kinesiology@gmail.com" className="flex items-center text-white/80 hover:text-white transition-colors group">
                 <Mail className="h-5 w-5 mr-3 text-dyad-soft group-hover:text-white transition-colors" />
@@ -62,8 +62,8 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mb-12 text-sm text-white/60">
-          <span className="uppercase tracking-widest text-white/40">Also from Daniele</span>
+        <div className="mb-12 text-sm text-white/70">
+          <span className="uppercase tracking-widest text-white/70">Also from Daniele</span>
           <span className="mx-3 text-white/30" aria-hidden="true">·</span>
           <a
             href="https://danielebuatti.com/pianobyheart"
@@ -76,12 +76,8 @@ const Footer = () => {
           {" "}for live improvised piano evenings to rest and reset.
         </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/50">
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/70">
           <p>© {currentYear} Resonance Kinesiology. All rights reserved.</p>
-          <div className="flex space-x-6">
-            <a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="/terms" className="hover:text-white transition-colors">Terms of Service</a>
-          </div>
         </div>
       </div>
     </footer>

@@ -1,13 +1,14 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Leaf, Mail, MapPin, Clock, Coffee, Sparkles, HelpCircle, Music } from "lucide-react";
+import { Leaf, Mail, MapPin, Clock, Coffee, Sparkles, HelpCircle, Music } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FadeIn from "@/components/FadeIn";
-import { showSuccess } from "@/utils/toast";
+import { showError, showSuccess } from "@/utils/toast";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { injectFAQSchema, removeFAQSchema } from "@/utils/structured-data";
+import { sessionFaqs } from "@/content/faqs";
 import { useEffect } from "react";
 
 const MUSIC_WORK_URL = "https://www.danielebuatti.com/";
@@ -17,38 +18,23 @@ const BookSession = () => {
     { href: "/", label: "Home" },
     { href: "/book-session", label: "Session Options" },
     { href: MUSIC_WORK_URL, label: "My Music Work", isExternal: true },
-    { href: "https://resonance.danielebuatti.com", label: "RESONANCE CHOIR", isExternal: true },
+    { href: "https://resonance.danielebuatti.com", label: "Resonance Choir", isExternal: true },
   ];
 
-  const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    showSuccess(`${label} copied to clipboard`);
-  };
-
-  const faqs = [
-    {
-      q: "What is the difference between Kinesiology and FNH?",
-      a: "Both Kinesiology and FNH use muscle monitoring as a feedback tool, but they apply it within different frameworks. Kinesiology uses it to identify subconscious stress and emotional blocks, often working with meridians and acupressure. FNH (Functional Neuro Health) uses the same biofeedback principle but interprets responses through a functional neurology lens, specifically assessing neurological pathways, cranial nerves, and primitive reflexes to address physical performance and chronic pain."
-    },
-    {
-      q: "How many sessions will I need?",
-      a: "While many people feel a shift after one session, deep neurological repatterning usually happens over 3-5 sessions. I will discuss a plan that suits your specific goals during our first meeting."
-    },
-    {
-      q: "Do I need to prepare anything?",
-      a: "Just yourself! Wear comfortable clothing and ensure you're hydrated. You don't need to have a clear 'problem' to solve. I can work with whatever is present in your system."
-    },
-    {
-      q: "Is this work suitable for children?",
-      a: "Yes, neuro-somatic work is excellent for children, particularly for primitive reflex integration and emotional regulation. Please contact me directly to discuss sessions for minors."
+  const copyToClipboard = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      showSuccess(`${label} copied to clipboard`);
+    } catch {
+      showError(`Couldn't copy. You can reach me at ${text}`);
     }
-  ];
+  };
 
   // Inject FAQ structured data for SEO
   useEffect(() => {
-    injectFAQSchema(faqs);
+    injectFAQSchema(sessionFaqs);
     return () => removeFAQSchema();
-  }, [faqs]);
+  }, []);
 
   return (
     <div className="bg-dyad-background-soft min-h-screen text-slate-900 selection:bg-dyad-accent/20">
@@ -77,7 +63,7 @@ const BookSession = () => {
           <div className="container mx-auto px-6 max-w-6xl">
             <div className="grid grid-cols-1 gap-10">
 
-              {/* Option 2: FNH Clinical Study */}
+              {/* FNH clinical study */}
               <FadeIn direction="up" delay={0.2}>
                 <div className="bg-white rounded-[3rem] shadow-2xl border border-dyad-soft/10 overflow-hidden group hover:border-dyad-accent/30 transition-all duration-500">
                   <div className="grid md:grid-cols-[1fr_1.5fr] items-stretch">
@@ -85,10 +71,10 @@ const BookSession = () => {
                       <h2 className="text-3xl md:text-4xl font-serif mb-4">FNH Neuro-Health Assessment</h2>
                       <div className="flex items-baseline gap-2 mb-2">
                         <span className="text-4xl font-bold text-white">$95</span>
-                        <span className="text-white/60 font-light line-through ml-2">$120</span>
-                        <span className="text-white/60 font-light ml-2">/ 60 min</span>
+                        <span className="text-white/85 font-light line-through ml-2">$120</span>
+                        <span className="text-white/85 font-light ml-2">/ 60 min</span>
                       </div>
-                      <div className="inline-block bg-white/20 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-8">
+                      <div className="self-start bg-dyad-dark/40 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-8">
                         Save $25
                       </div>
                       {/* Cal.com Popup Trigger */}
@@ -101,15 +87,15 @@ const BookSession = () => {
                       >
                         Book Assessment
                       </Button>
-                      <p className="text-white/50 text-xs text-center mt-3">Opens booking calendar</p>
+                      <p className="text-white/85 text-xs text-center mt-3">Opens booking calendar</p>
                     </div>
                     <div className="p-10 md:p-14 flex flex-col justify-center">
                       <p className="text-xl text-slate-700 mb-8 leading-relaxed font-light">
                         I am studying the Functional Neuro Health model pioneered by Nick Moss. These Practitioner-in-Training sessions focus specifically on neurological assessments, cranial nerves, and primitive reflex integration.
                       </p>
                       <div className="bg-dyad-sky/10 p-6 rounded-2xl border border-dyad-soft/20">
-                        <p className="text-sm text-slate-500 italic">
-                          *Special Clinical Study Rate. This introductory pricing supports my final certification phase. Data is anonymized for research purposes.
+                        <p className="text-sm text-slate-600 italic">
+                          *Special Clinical Study Rate. This introductory pricing supports my final certification phase. Data is anonymised for research purposes.
                         </p>
                       </div>
                     </div>
@@ -117,7 +103,7 @@ const BookSession = () => {
                 </div>
               </FadeIn>
 
-              {/* Option 3: Free Access */}
+              {/* Free access */}
               <FadeIn direction="up" delay={0.4}>
                 <div className="bg-dyad-sky/20 rounded-[3rem] border border-dyad-soft/30 overflow-hidden group transition-all duration-500">
                   <div className="grid md:grid-cols-[1fr_1.5fr] items-stretch">
@@ -125,7 +111,7 @@ const BookSession = () => {
                       <h2 className="text-3xl md:text-4xl font-serif mb-4 text-dyad-dark">Community: Free Access</h2>
                       <div className="flex items-baseline gap-2 mb-8">
                         <span className="text-4xl font-bold text-dyad-accent">Free</span>
-                        <span className="text-dyad-dark/40 font-light">/ 60 min</span>
+                        <span className="text-dyad-dark/75 font-light">/ 60 min</span>
                       </div>
                       <Button 
                         size="lg" 
@@ -136,13 +122,13 @@ const BookSession = () => {
                       >
                         Book Free Session
                       </Button>
-                      <p className="text-dyad-dark/40 text-xs text-center mt-3">Opens booking calendar</p>
+                      <p className="text-dyad-dark/75 text-xs text-center mt-3">Opens booking calendar</p>
                     </div>
                     <div className="p-10 md:p-14 flex flex-col justify-center">
                       <p className="text-xl text-slate-700 mb-6 leading-relaxed font-light">
                         Once per week, I offer a fully free session for someone who would otherwise not be able to access this clinical work.
                       </p>
-                      <p className="text-slate-500 font-light">
+                      <p className="text-slate-600 font-light">
                         Identical in structure and care to the paid offerings. Released weekly.
                       </p>
                     </div>
@@ -180,9 +166,10 @@ const BookSession = () => {
               <FadeIn direction="up">
                 <div className="bg-dyad-background-soft p-8 rounded-[2rem] border border-dyad-soft/20">
                   <h3 className="text-2xl font-serif text-dyad-dark mb-2">Toorak Practice</h3>
-                  <p className="text-slate-500 mb-4">685 Toorak Rd, Toorak VIC 3144</p>
+                  <p className="text-slate-600 mb-4">685 Toorak Rd, Toorak VIC 3144</p>
                   <div className="aspect-video rounded-2xl overflow-hidden border border-dyad-soft/10">
-                    <iframe 
+                    <iframe
+                      title="Map showing 685 Toorak Rd, Toorak"
                       src="https://maps.google.com/maps?q=685%20Toorak%20Rd,%20Toorak%20VIC%203144&t=&z=15&ie=UTF8&iwloc=&output=embed" 
                       width="100%" 
                       height="100%" 
@@ -207,13 +194,13 @@ const BookSession = () => {
               </div>
               
               <Accordion type="single" collapsible className="w-full space-y-4">
-                {faqs.map((faq, i) => (
+                {sessionFaqs.map((faq, i) => (
                   <AccordionItem key={i} value={`item-${i}`} className="bg-white rounded-2xl border border-dyad-soft/20 px-6 overflow-hidden">
                     <AccordionTrigger className="text-left font-bold text-dyad-dark hover:no-underline py-6">
-                      {faq.q}
+                      {faq.question}
                     </AccordionTrigger>
                     <AccordionContent className="text-slate-600 leading-relaxed pb-6">
-                      {faq.a}
+                      {faq.answer}
                     </AccordionContent>
                   </AccordionItem>
                 ))}
@@ -228,7 +215,7 @@ const BookSession = () => {
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <FadeIn direction="right">
                 <h2 className="text-4xl md:text-5xl font-serif mb-6">Preparing for Your Session</h2>
-                <p className="text-xl text-white/60 mb-8 leading-relaxed font-light">
+                <p className="text-xl text-white/80 mb-8 leading-relaxed font-light">
                   To get the most out of our time together, I recommend a few simple steps to prepare your system.
                 </p>
                 <div className="space-y-6">
@@ -244,7 +231,7 @@ const BookSession = () => {
                       </div>
                       <div>
                         <span className="font-bold block text-white mb-1">{item.title}</span>
-                        <span className="text-white/50 text-sm font-light">{item.desc}</span>
+                        <span className="text-white/75 text-sm font-light">{item.desc}</span>
                       </div>
                     </div>
                   ))}
@@ -258,7 +245,7 @@ const BookSession = () => {
                     <MapPin className="h-6 w-6 text-dyad-accent mr-4 mt-1 shrink-0" />
                     <div>
                       <span className="text-xl font-bold block mb-1">Toorak Practice</span>
-                      <span className="text-white/50 font-light">685 Toorak Rd, Toorak VIC 3144</span>
+                      <span className="text-white/75 font-light">685 Toorak Rd, Toorak VIC 3144</span>
                     </div>
                   </div>
                 </div>

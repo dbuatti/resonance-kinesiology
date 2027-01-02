@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
@@ -31,7 +32,6 @@ export default {
         'surface-warm': '#F8E6DF',
         'ink': '#24264A',
         'ink-muted': '#5E5A78',
-        'accent': '#7A4A6E',
         'dawn-peach': '#F4D4CB',
         'dawn-rose': '#DFABB8',
         'dawn-lavender': '#B6A2C5',
@@ -119,5 +119,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 } satisfies Config;

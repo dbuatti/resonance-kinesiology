@@ -1,5 +1,11 @@
-@import "@fontsource/newsreader";
-@import "@fontsource/inter";
+/* Only the weights the pages use; the browser would fake any that are missing. */
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/400-italic.css";
+@import "@fontsource/newsreader/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
 
 @tailwind base;
 @tailwind components;
@@ -103,37 +109,20 @@
     @apply bg-background text-foreground;
   }
 
-  /* Improved mobile responsiveness */
-  @media (max-width: 768px) {
-    .container {
-      @apply px-4;
-    }
-
-    .text-5xl {
-      @apply text-4xl;
-    }
-
-    .text-6xl {
-      @apply text-5xl;
-    }
-
-    .text-7xl {
-      @apply text-6xl;
-    }
-
-    .text-8xl {
-      @apply text-7xl;
-    }
-  }
-
   /* Better focus states for accessibility */
   *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline outline-2 outline-offset-2 outline-brand;
+  }
+
+  :is(.bg-dyad-dark, .bg-dyad-accent) *:focus-visible {
+    @apply outline-white;
   }
 
   /* Smooth scrolling for anchor links */
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   /* Improved button transitions */

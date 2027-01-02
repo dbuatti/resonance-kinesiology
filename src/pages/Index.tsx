@@ -9,7 +9,7 @@ import { ArrowRight, ArrowUpRight, Clock, MapPin, Shirt, Wind } from "lucide-rea
 import { BrandLogo, BrandStar } from "@/components/layout/BrandLogo";
 import { cn } from "@/lib/utils";
 import { injectServiceSchema, removeServiceSchema } from "@/utils/structured-data";
-import { useEffect as useEffect2 } from "react";
+import { homeFaqs } from "@/content/faqs";
 
 const BookButton = ({ className = "", size = "lg" }: { className?: string; size?: "lg" | "sm" }) => (
   <Button
@@ -43,6 +43,26 @@ const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   </p>
 );
 
+/** Offered sessions, published as structured data for search engines. */
+const SERVICES = [
+  {
+    name: "FNH Neuro-Health Assessment",
+    description: "60-minute session focusing on neurological pathways, cranial nerves, and primitive reflex integration.",
+    serviceType: "Functional Neuro Health",
+    areaServed: "Toorak, Melbourne, Victoria",
+    price: "95",
+    currency: "AUD"
+  },
+  {
+    name: "Community: Free Access Session",
+    description: "Fully subsidised 60-minute neuro-somatic session for those who would otherwise not be able to access this clinical work.",
+    serviceType: "Community Health",
+    areaServed: "Toorak, Melbourne, Victoria",
+    price: "0",
+    currency: "AUD"
+  }
+];
+
 const Index = () => {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -53,47 +73,10 @@ const Index = () => {
   }, []);
 
   // Inject Service structured data for SEO
-  useEffect2(() => {
-    const services = [
-      {
-        name: "FNH Neuro-Health Assessment",
-        description: "60-minute session focusing on neurological pathways, cranial nerves, and primitive reflex integration.",
-        serviceType: "Functional Neuro Health",
-        areaServed: "Toorak, Melbourne, Victoria",
-        price: "95",
-        currency: "AUD"
-      },
-      {
-        name: "Community: Free Access Session",
-        description: "Fully subsidised 60-minute neuro-somatic session for those who would otherwise not be able to access this clinical work.",
-        serviceType: "Community Health",
-        areaServed: "Toorak, Melbourne, Victoria",
-        price: "0",
-        currency: "AUD"
-      }
-    ];
-    injectServiceSchema(services);
+  useEffect(() => {
+    injectServiceSchema(SERVICES);
     return () => removeServiceSchema();
   }, []);
-
-  const services = [
-    {
-      name: "FNH Neuro-Health Assessment",
-      description: "60-minute session focusing on neurological pathways, cranial nerves, and primitive reflex integration.",
-      serviceType: "Functional Neuro Health",
-      areaServed: "Toorak, Melbourne, Victoria",
-      price: "95",
-      currency: "AUD"
-    },
-    {
-      name: "Community: Free Access Session",
-      description: "Fully subsidised 60-minute neuro-somatic session for those who would otherwise not be able to access this clinical work.",
-      serviceType: "Community Health",
-      areaServed: "Toorak, Melbourne, Victoria",
-      price: "0",
-      currency: "AUD"
-    }
-  ];
 
   return (
     <div className="landing relative min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -342,7 +325,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* FAQ - from current landing page, adapted */}
+        {/* FAQ */}
         <section id="faq" className="scroll-mt-20 border-t border-border/70">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 md:grid-cols-[1fr_1.4fr] lg:gap-20">
             <div>
@@ -359,18 +342,7 @@ const Index = () => {
               </p>
             </div>
             <Accordion type="single" collapsible className="rounded-2xl border border-border bg-card px-5 shadow-xs">
-              {[
-                { q: "What is the difference between Kinesiology and FNH?", a: "Both Kinesiology and FNH use muscle monitoring as a feedback tool, but they apply it within different frameworks. Kinesiology uses it to identify subconscious stress and emotional blocks, often working with meridians and acupressure. FNH (Functional Neuro Health) uses the same biofeedback principle but interprets responses through a functional neurology lens, specifically assessing neurological pathways, cranial nerves, and primitive reflexes to address physical performance and chronic pain." },
-                { q: "How many sessions will I need?", a: "While many people feel a shift after one session, deep neurological repatterning usually happens over 3-5 sessions. I will discuss a plan that suits your specific goals during our first meeting." },
-                { q: "Do I need to prepare anything?", a: "Just yourself! Wear comfortable clothing and ensure you're hydrated. You don't need to have a clear 'problem' to solve. I can work with whatever is present in your system." },
-                { q: "Is this work suitable for children?", a: "Yes, neuro-somatic work is excellent for children, particularly for primitive reflex integration and emotional regulation. Please contact me directly to discuss sessions for minors." },
-                { q: "Do I need to know what's wrong?", a: "No. Most people can't name it, and naming it is part of the work." },
-                { q: "Will I have to talk about my family?", a: "Sometimes it comes up. You set the pace, and you can stop anything." },
-                { q: "Can I do this while I'm seeing a therapist or GP?", a: "Yes, and please do." },
-                { q: "What do I wear?", a: "Something you can move in. Everything stays on." },
-                { q: "What if I cry, or shake, or nothing happens?", a: "All three are normal." },
-                { q: "What's your cancellation policy?", a: "24 hours' notice, please. Inside that window the session is still charged, since that time was held for you. Life happens though, so if something genuine comes up, just message me." },
-              ].map(({ q, a }, i, arr) => (
+              {homeFaqs.map(({ question: q, answer: a }, i, arr) => (
                 <AccordionItem key={q} value={q} className={cn(i === arr.length - 1 && "border-b-0")}>
                   <AccordionTrigger className="py-5 text-left text-[15px] font-medium hover:no-underline">{q}</AccordionTrigger>
                   <AccordionContent className="pb-5 text-[15px] leading-relaxed text-muted-foreground">{a}</AccordionContent>
@@ -403,14 +375,15 @@ const Index = () => {
       </main>
 
       <footer className="relative z-10 border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 pb-[calc(2rem+env(safe-area-inset-bottom))] text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] text-[13px] text-muted-foreground sm:flex-row sm:items-center sm:px-8 sm:pb-8">
           <span className="flex items-center gap-2">
             <BrandLogo className="text-[15px]" /> <span>· Daniele Buatti</span>
           </span>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:ml-auto">
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1 pr-14 sm:ml-auto sm:pr-0">
             <a href="mailto:daniele.kinesiology@gmail.com" className="hover:text-foreground">daniele.kinesiology@gmail.com</a>
             <a href="tel:+61424174067" className="hover:text-foreground">0424 174 067</a>
-            <a href="/guide" className="hover:text-foreground">Session guide</a>
+            <Link to="/book-session" className="hover:text-foreground">Session options</Link>
+            <Link to="/guide" className="hover:text-foreground">Session guide</Link>
             <a href="https://resonance.danielebuatti.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
               Resonance Choir <ArrowUpRight size={12} />
             </a>
@@ -419,7 +392,7 @@ const Index = () => {
       </footer>
 
       {/* Phone: booking always one tap away */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/85 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:hidden">
+      <div role="region" aria-label="Book a session" className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/85 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:hidden">
         <BookButton className="w-full justify-center" />
       </div>
     </div>

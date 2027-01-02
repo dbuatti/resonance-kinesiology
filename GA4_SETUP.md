@@ -61,8 +61,10 @@ Click the stream you just created → **Configure tag settings**:
    VITE_GA4_MEASUREMENT_ID=G-YOUR_ACTUAL_ID_HERE
    ```
 
-### Option B: Direct in index.html (Quick test)
-Replace `G-XXXXXXXXXX` in `index.html` with your actual ID.
+### Option B: Vercel
+Add `VITE_GA4_MEASUREMENT_ID` under Project Settings, Environment Variables, then redeploy.
+
+`src/components/GA4PageViewTracker.tsx` loads gtag.js when the ID is set. Without it, nothing is requested from Google.
 
 ---
 
@@ -160,7 +162,7 @@ const handleBookingClick = (sessionType: string) => {
 Australia's Privacy Act 1988 + APPs require consent for analytics cookies.
 
 ### Quick Implementation (Google Consent Mode v2)
-Add to `index.html` **before** gtag script:
+Add to the `<head>` of `index.html`, so it runs before the app loads gtag:
 
 ```html
 <!-- Google Consent Mode v2 -->
@@ -177,7 +179,7 @@ Add to `index.html` **before** gtag script:
 </script>
 ```
 
-Then your existing gtag config loads after.
+The app keeps this `gtag` and sends its config afterwards.
 
 ### Better: Cookie Banner
 Use a consent management platform (CMP) like:

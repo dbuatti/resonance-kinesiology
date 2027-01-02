@@ -91,14 +91,12 @@ function PanelShell({
   heading,
   children,
   tone = "plain",
-  index,
   warm = false,
 }: {
   id: string;
   heading: string;
   children: React.ReactNode;
   tone?: "plain" | "brand";
-  index?: number;
   warm?: boolean;
 }) {
   return (
@@ -111,13 +109,6 @@ function PanelShell({
       )}
     >
       <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 md:py-28">
-        {index !== undefined && (
-          <p
-            className="guide-reveal text-[12px] uppercase tracking-widest text-brand/60 mb-3"
-          >
-            {String(index + 1).padStart(2, "0")}
-          </p>
-        )}
         <h2
           id={`${id}-heading`}
           className="guide-reveal max-w-[65ch] font-serif text-[32px] font-light leading-[1.1] tracking-[-0.02em] text-brand sm:text-[40px]"
@@ -130,9 +121,9 @@ function PanelShell({
   );
 }
 
-function SequencePanel({ panel, index }: { panel: Extract<GuidePanel, { kind: "sequence" }>; index?: number; }) {
+function SequencePanel({ panel }: { panel: Extract<GuidePanel, { kind: "sequence" }> }) {
   return (
-    <PanelShell id={panel.id} heading={panel.heading} index={index}>
+    <PanelShell id={panel.id} heading={panel.heading}>
       {panel.intro && (
         <p className="guide-reveal mt-5 max-w-[65ch] text-[18px] leading-[1.6] text-muted-foreground">
           <RichText text={panel.intro} />
@@ -182,7 +173,7 @@ function FactsPanel({
       <dl className="mt-8 max-w-[65ch] divide-y divide-border border-y border-border">
         {panel.facts.map((fact) => (
           <div key={fact.label} className="guide-reveal grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-            <dt className="text-[15px] text-muted-foreground">{fact.label}</dt>
+            <dt className="text-[15px] text-ink-muted">{fact.label}</dt>
             <dd className="text-[18px] leading-[1.6] text-foreground">
               <RichText text={fact.value} />
             </dd>
@@ -215,11 +206,9 @@ function FactsPanel({
 function TextPanel({
   panel,
   image,
-  index,
 }: {
   panel: Extract<GuidePanel, { kind: "text" }>;
   image?: GuideImage;
-  index?: number;
 }) {
   const isDifferentiator = panel.weight === "differentiator";
   const hasImage = Boolean(image);
@@ -243,7 +232,7 @@ function TextPanel({
           className={cn(
             "guide-reveal leading-[1.6] text-foreground",
             isDifferentiator ? "text-[20px] sm:text-[22px]" : "text-[18px]",
-            (panel.intro || i > 0) && "mt-5"
+            "mt-5"
           )}
         >
           <RichText text={paragraph} />
@@ -450,12 +439,12 @@ export default function KinesiologyGuidePage() {
           aria-labelledby="cover-heading"
           className="guide-cover relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-background"
           style={{
-            backgroundImage: "url(/brand/dawn-sky.png)",
+            backgroundImage: "url(/brand/dawn-sky.webp)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
         >
-          <div className="absolute inset-0 bg-[#FBF5F0]/0.75 dark:bg-[#1C1D33]/0.85" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[#FBF5F0]/75 dark:bg-[#1C1D33]/85" aria-hidden="true" />
           <div className="relative mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 md:py-24">
             <h1
               id="cover-heading"
@@ -474,7 +463,7 @@ export default function KinesiologyGuidePage() {
             aria-hidden="true"
             className="guide-scroll-cue absolute bottom-8 left-1/2 mx-auto flex -translate-x-1/2 items-center gap-2 text-[12px] uppercase tracking-[0.18em] text-ink-muted"
           >
-            <span className="h-8 w-8 flex items-center justify-center text-accent">
+            <span className="h-8 w-8 flex items-center justify-center text-dyad-accent">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m6 9 6 6 6-6" />
               </svg>
@@ -487,14 +476,13 @@ export default function KinesiologyGuidePage() {
         {panels.map((panel, index) => {
           const rendered =
             panel.kind === "sequence" ? (
-              <SequencePanel key={panel.id} panel={panel} index={index} />
+              <SequencePanel key={panel.id} panel={panel} />
             ) : panel.kind === "facts" ? (
               <FactsPanel key={panel.id} panel={panel} ctaLabel={ctaLabel} warm={panel.id === "practical-bits"} />
             ) : (
               <TextPanel
                 key={panel.id}
                 panel={panel}
-                index={index}
                 image={panel.imageKey ? images[panel.imageKey] : undefined}
               />
             );
