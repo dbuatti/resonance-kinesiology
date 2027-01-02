@@ -16,6 +16,8 @@ pnpm run dev        # Vite dev server on :8080
 pnpm run verify     # typecheck, lint and production build
 ```
 
+Agents: read `AGENTS.md` first.
+
 ## Structure
 
 - `src/pages/` one file per route; routes live in `src/App.tsx`
